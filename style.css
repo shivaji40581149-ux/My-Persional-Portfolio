@@ -1,0 +1,743 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+html{
+    font-size: 62.5%;
+    overflow-x: hidden; /* Sirf horizontal scroll ko rokega, vertical scroll chalu rahega */
+}
+
+body{
+    background: #081b29;
+    color: var(--text-color);
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 9%;
+    background: linear-gradient(135deg, red, rgb(5, 116, 5) 20%,  yellow 100%);
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    display: flex;
+
+}
+
+.logo{
+    font-size: 2.8rem;
+    color: rgb(19, 5, 5);
+    font-weight: 600;
+}
+
+.navbar a{
+    font-size: 1.7rem;
+    color: rgb(20, 6, 6);
+    font-weight: 500;
+    margin-left: 3.5rem;
+}
+
+.navbar a:hover,
+.navbar a:active{
+    color: aqua;
+}
+
+#menu-icon{
+    font-size: 3.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+    display: none;
+}
+
+section {
+    min-height: 100vh;
+    padding: 10rem 9% 2rem;
+}
+
+.home { 
+    display: flex; 
+    align-items: center; 
+    padding: 2rem 9%; 
+    color: white; 
+    min-height: 100vh; 
+    width: 100%;
+    gap: 2rem;
+    position: relative; /* यह लाइन बहुत ज़रूरी है */
+}
+
+/* यह नया जादुई कोड आपकी इमेज को बिना HTML बदले परफेक्ट गोल और ग्लोइंग बनाएगा */
+.home::after {
+    content: '';
+    position: absolute;
+    
+    /* यहाँ से आप इमेज की पोजीशन (83% 60%) सेट कर रहे हैं */
+    right: 12%; 
+    top: 25%;
+    
+    /* इमेज का साइज़ (लंबाई और चौड़ाई बराबर रखें ताकि परफेक्ट गोल बने) */
+    width: 350px;
+    height: 350px;
+    
+    /* इमेज पाथ */
+    background: url("../images/ShivaG.jpeg") center/cover no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    
+    /* इमेज को बिल्कुल गोल करने के लिए */
+    border-radius: 50%;
+    
+    /* इमेज के चारों तरफ बॉर्डर और अट्रैक्टिव ग्लो ग्रेडिएंट */
+    border: 4px solid rgb(2, 217, 255);
+    box-shadow: 0 0 30px rgba(0, 208, 255, 0.6);
+    
+    /* यह पक्का करेगा कि इमेज टेक्स्ट के पीछे या सही लेयर में रहे */
+    z-index: 1;
+}
+
+/* यह पक्का करेगा कि आपका टेक्स्ट इमेज के ऊपर और साफ दिखे */
+.home-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+
+
+
+
+.home-content{
+    max-width: 60rem;
+}
+
+.home-content h1{
+    font-size: 5.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-content .text-animate {
+    position: relative;
+    width: 80.8rem;
+}
+
+.home-content .text-animate h3{
+    font-size: 2.5rem;
+    font-weight: 700;
+    -webkit-text-stroke: .7px aqua;
+    color: black;
+}
+.home-content p{
+    font-size: 1.6rem;
+    margin: 2rem 0 4rem;
+    color: rgb(247, 248, 248);  
+}
+.btn-box {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 34.5rem;
+    height: 5rem;
+}
+
+.btn-box .btn {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 15rem;
+    height: 100%;
+    background: aqua;
+    border: 1rem solid aqua;
+    border-radius: 8rem;
+    font-size: 1.8rem;
+    font-width: 600;
+    letter-spacing: .1rem;
+    color: black;
+    z-index: 1;
+    overflow: hidden;
+}
+
+
+.btn-box .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: red;
+    z-index: -1;
+    transition: .3s;
+}
+.btn-box .btn:hover::before {
+    width: 100%;
+}
+
+.home-sic{
+    position:absolute;
+    bottom:4rem;
+    width: 170;
+    display:flex;
+    justify-content: space-between;
+}
+.home-sic a{
+    position:relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: .2rem solid aqua;
+    border-radius: 50%;
+    font-size: 20px;
+    color: aqua;
+    z-index: 1;
+    overflow: hidden;
+    transition: .5s;
+}
+.home-sic a:hover{
+    color: black;
+}
+
+.home-sic a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 0;
+    left: 0;
+    height: 100%;
+    background: aqua;
+    z-index: -1;
+    transition: .3s;
+}
+.home-sic a:hover::before {
+    width: 100%;
+}
+
+.about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+    background: #081b29;
+    padding-bottom: 6rem;
+}
+
+
+.heading {
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: rgb(247, 248, 248);
+}
+span {
+    color: aqua;
+}
+
+.about-img {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  width: 100%; 
+  position: relative; /* Sabse zaroori: Yeh circle ko image ke upar lock karega */
+}
+
+/* Image ki size choti aur pura goal karne ke liye */
+.about-img img {
+  width: 40%; /* Aap is percentage ko apne hisab se kam ya jyada kar sakte hain */
+  max-width: 230px; /* Ek fixed maximum size set karne ke liye */
+  aspect-ratio: 1 / 1; /* Yeh image ki lambai aur chaudai ko barabar rakhega */
+  object-fit: cover; /* Isse chehra kharab ya stretch nahi hoga aur perfect gol dikhega */
+  border-radius: 50%; /* Yeh image ko pura goal (circle) kar dega */
+  border: 1px solid rgb(2, 217, 255); /* Aqua color ki border */
+  box-shadow: 0 0 30px rgba(0, 208, 255, 0.6); /* Bahar ki taraf chamak (glow) */
+}
+
+
+
+.about-content {
+    max-width: 120rem;
+    text-align: center;
+
+}
+
+
+
+.about-content h3 {
+    font-size: 2.6rem;
+    color: rgb(247, 248, 248);
+}
+.about-content p {
+    font-size: 1.6rem;
+    color: rgb(247, 248, 248);
+    margin: 2rem 0 3rem;
+}
+
+/* बटन बॉक्स को पूरी तरह से सेंटर में लॉक करने के लिए */
+.btn-box.btns {
+    margin: 3rem auto 0; 
+    display: flex;
+    justify-content: center; /* इसके अंदर के बटन को बिल्कुल बीच में रखेगा */
+    width: 100%; /* फिक्स चौड़ाई हटाकर 100% किया ताकि सेंटर परफेक्ट हो */
+}
+
+/* बटन की स्टाइलिंग (पहले जैसी ही परफेक्ट है) */
+.btn-box .btn {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 15rem;
+    height: 5rem; /* हाइट को यहाँ फिक्स किया ताकि लेआउट न बिगड़े */
+    background: aqua;
+    border: 0.2rem solid aqua; 
+    border-radius: 8rem;
+    font-size: 1.8rem;
+    font-weight: 600; 
+    letter-spacing: .1rem;
+    color: black;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/*================ EDUCATION SECTION =================*/
+
+.education{
+    min-height:100vh;
+    background:#081b29;
+    padding:8rem 9% 5rem;
+}
+
+.education .heading{
+    text-align:center;
+    font-size:4rem;
+    margin-bottom:5rem;
+    color:#fff;
+}
+
+.education .heading span{
+    color:#00abf0;
+}
+
+/*================ ROW =================*/
+
+.education-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:stretch;
+    gap:5rem;
+    flex-wrap:wrap;
+}
+
+/*================ COLUMN =================*/
+
+.education-column{
+    flex:1 1 45rem;
+    display:flex;
+    flex-direction:column;
+}
+
+.education-column .title{
+    font-size:2.7rem;
+    color:#fff;
+    margin-bottom:2rem;
+}
+
+/*================ TIMELINE =================*/
+
+.education-content{
+    position:relative;
+    padding-left:3rem;
+    margin-bottom:3rem;
+    border-left:.2rem solid #00abf0;
+    flex:1;
+}
+
+.education-content::before{
+    content:'';
+    position:absolute;
+    top:2rem;
+    left:-1rem;
+    width:1.8rem;
+    height:1.8rem;
+    background:#00abf0;
+    border-radius:50%;
+}
+
+/*================ BOX =================*/
+
+.education-content .content{
+    height: 160px;               /* सभी बॉक्स एक ही साइज */
+    border: .2rem solid #00abf0;
+    border-radius: .8rem;
+    padding: 1.5rem;
+    background: #081b29;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: .4s;
+}
+
+.education-content .content:hover{
+    background: rgba(0,171,240,.08);
+    transform: translateY(-5px);
+}
+
+/*================ YEAR =================*/
+
+.education-content .year{
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #00abf0;
+    font-size: 1.4rem;
+    margin-bottom: .8rem;
+}
+
+.education-content .year i{
+    font-size: 1.5rem;
+}
+
+/*================ HEADING =================*/
+
+.education-content h3{
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: .8rem;
+    line-height: 1.3;
+}
+
+/*================ PARAGRAPH =================*/
+
+.education-content p{
+    font-size: 1.4rem;
+    color: #d9d9d9;
+    line-height: 1.5;
+}
+
+
+
+
+
+/*================ SKILLS SECTION ================*/
+
+.skills{
+    min-height:100vh;
+    padding:8rem 9% 5rem;
+    background:#0d2b3e;
+}
+
+.skills .heading{
+    text-align:center;
+    font-size:4rem;
+    color:#fff;
+    margin-bottom:5rem;
+}
+
+.skills .heading span{
+    color:#00cfff;
+}
+
+/*================ LEFT & RIGHT =================*/
+
+.skills-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:4rem;
+    flex-wrap:wrap;
+}
+
+.skills-column{
+    flex:1 1 45rem;
+}
+
+.skills-column .title{
+    font-size:2.6rem;
+    color:#fff;
+    font-weight:700;
+    margin-bottom:2rem;
+}
+
+/*================ BOX =================*/
+
+.skills-box{
+    border:.2rem solid #00cfff;
+    border-radius:.8rem;
+    padding:2rem;
+}
+
+/*================ PROGRESS =================*/
+
+.skill-content .Progress{
+    margin-bottom:2.5rem;
+}
+
+.skill-content .Progress:last-child{
+    margin-bottom:0;
+}
+
+.skill-content .Progress h3{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:1.8rem;
+    color:#fff;
+    margin-bottom:1rem;
+    font-weight:600;
+}
+
+.skill-content .Progress h3 span{
+    color:#fff;
+}
+
+/*================ BAR =================*/
+
+.skill-content .Progress .bar{
+    width:100%;
+    height:2rem;
+    border:.2rem solid #00cfff;
+    border-radius:.5rem;
+    padding:.3rem;
+}
+
+.skill-content .Progress .bar span{
+    display:block;
+    height:100%;
+    background:#00cfff;
+    border-radius:.3rem;
+    animation:fillBar 2s ease;
+}
+
+/*============== LEFT SKILLS ==============*/
+
+.html{
+    width:100%;
+}
+
+.css{
+    width:95%;
+}
+
+.js{
+    width:90%;
+}
+
+.python{
+    width:90%;
+}
+
+/*============== RIGHT SKILLS ==============*/
+
+.design{
+    width:100%;
+}
+
+.development{
+    width:95%;
+}
+
+.graphic{
+    width:95%;
+}
+
+.seo{
+    width:80%;
+}
+
+/*================ ANIMATION =================*/
+
+@keyframes fillBar{
+
+    from{
+        width:0;
+    }
+
+}
+
+/*================ RESPONSIVE =================*/
+
+@media(max-width:991px){
+
+    .skills{
+        padding:7rem 5%;
+    }
+
+    .skills-row{
+        flex-direction:column;
+    }
+
+    .skills-column{
+        width:100%;
+    }
+}
+
+/*========== Contact Section ==========*/
+
+.contact{
+    background: #081b29;
+    padding: 80px 9%;
+}
+
+.contact .heading{
+    text-align: center;
+    font-size: 50px;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.contact .heading span{
+    color: #00abf0;
+}
+
+.contact form{
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Input Box */
+
+.contact .input-box{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.contact .input-field{
+    width: 49%;
+}
+
+.contact .input-field input{
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 2px solid #00abf0;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.contact .input-field input::placeholder{
+    color: #ccc;
+}
+
+/* Textarea */
+
+.contact .textarea-field textarea{
+    width: 100%;
+    height: 220px;
+    padding: 15px;
+    background: transparent;
+    border: 2px solid #00abf0;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    resize: none;
+}
+
+.contact .textarea-field textarea::placeholder{
+    color: #ccc;
+}
+
+/* Button */
+
+.contact .btn-box{
+    text-align: center;
+    margin-top: 30px;
+}
+
+.contact .btn{
+    padding: 12px 40px;
+    background: #00abf0;
+    color: #081b29;
+    border: 2px solid #00abf0;
+    border-radius: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.contact .btn:hover{
+    background: transparent;
+    color: #00abf0;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .contact .input-box{
+        flex-direction: column;
+    }
+
+    .contact .input-field{
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.9rem 9%;
+    background: #091218
+
+}
+
+.footer-text p {
+    font-size: 1.5rem;
+    color: white;
+}
+
+.footer-iconTop a{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.1rem;
+    background: aqua;
+    border: .1rem solid rgb(36, 14, 14);
+    border-radius: .6rem;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.footer-iconTop a::before{
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: red;
+    z-index: -1;
+    transition: .5s;
+}
+
+.footer-iconTop a:hover:before{
+    width: 100%;
+    
+}
+
+.footer-iconTop a i {
+    font-size: 2.4rem;
+    color: black;
+}
